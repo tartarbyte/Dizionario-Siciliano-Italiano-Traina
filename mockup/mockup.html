@@ -132,7 +132,11 @@ details pre{margin:14px 0 0;padding:14px 16px;background:var(--soft);
 .facsimile .cap button{font-family:var(--mono);font-size:12px;color:var(--muted);
                        padding:0 2px}
 .facsimile .cap button:hover{color:var(--accent)}
+.facsimile .pag{position:relative}
 .facsimile img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.facsimile .evid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.facsimile .evid rect{fill:none;stroke:#c81e1e;stroke-width:2;
+  vector-effect:non-scaling-stroke}
 .facsimile .didasc{font-size:11.5px;color:var(--muted);margin:6px 0 0}
 
 .parf{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
@@ -218,7 +222,77 @@ function fmtPagine(s){
 function hyphen(s){
   return String(s || "").replace(/\u00ad/g, "").replace(/-\n(?=[a-zà-öø-ÿ])/g, "");
 }
+const STATIC = !!window.__STATIC__;
+const _file = new Map();
+function jload(url){
+  if(!_file.has(url))
+    _file.set(url, fetch(url).then(r => {
+      if(!r.ok) throw new Error("errore " + r.status);
+      return r.json();
+    }));
+  return _file.get(url);
+}
+function normJs(s){
+  return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+let _tutte = null, _iniPerId = null;
+async function caricaTutte(){
+  if(_tutte) return _tutte;
+  const lemmi = await jload("data/lemmi.json");
+  const ini = [...new Set(lemmi.map(l => l.ini))];
+  const files = await Promise.all(ini.map(i => jload("data/voci/" + i + ".json")));
+  _tutte = [];
+  for(const f of files) for(const k of Object.keys(f)) _tutte.push(f[k]);
+  return _tutte;
+}
+function rigaRisultato(v){
+  return {id: v.id, lemma: v.lemma, n_sensi: v.n_sensi ?? (v.sensi || []).length,
+          n_rim: v.n_rim ?? (v.rimandi || []).length, pagine: v.pagine};
+}
+async function staticApi(path){
+  const u = new URL(path, location.href);
+  if(u.pathname === "/api/stat") return jload("data/stat.json");
+  if(u.pathname === "/api/lemmi") return jload("data/lemmi.json");
+  if(u.pathname === "/api/voce"){
+    const id = u.searchParams.get("id");
+    if(!_iniPerId){
+      _iniPerId = {};
+      for(const l of await jload("data/lemmi.json")) _iniPerId[l.id] = l.ini;
+    }
+    const file = await jload("data/voci/" + (_iniPerId[id] || "#") + ".json");
+    const rec = file[id];
+    if(!rec) throw new Error("voce non trovata");
+    return rec;
+  }
+  if(u.pathname === "/api/indice"){
+    const q = (u.searchParams.get("q") || "").trim();
+    const modo = u.searchParams.get("modo") || "lemma";
+    const limite = 60;
+    if(modo === "testo"){
+      const tutte = await caricaTutte();
+      const k = q.toLowerCase();
+      const hit = k ? tutte.filter(v =>
+        (v.testo_integrale || "").toLowerCase().includes(k)) : tutte;
+      return {q, modo, totale: hit.length,
+              voci: hit.slice(0, limite).map(rigaRisultato)};
+    }
+    const lemmi = await jload("data/lemmi.json");
+    const k = normJs(q);
+    let sel, tot;
+    if(!k){ sel = lemmi.slice(0, limite); tot = lemmi.length; }
+    else{
+      const pref = lemmi.filter(l => normJs(l.lemma).startsWith(k));
+      sel = (pref.length ? pref : lemmi.filter(l => normJs(l.lemma).includes(k)));
+      tot = sel.length; sel = sel.slice(0, limite);
+    }
+    return {q, modo, totale: tot, voci: sel.map(l =>
+      ({id: l.id, lemma: l.lemma, n_sensi: l.n, n_rim: l.r, pagine: l.p}))};
+  }
+  throw new Error("non trovato");
+}
 async function api(path){
+  if(STATIC) return staticApi(path);
   const r = await fetch(path);
   if(!r.ok) throw new Error("errore " + r.status);
   return r.json();
@@ -272,6 +346,17 @@ function disegnaFacsimile(v){
   const multi = pagine.length > 1;
   aside.hidden = false;
   const testa = encodeURIComponent(testaStampata(v));
+  const src = STATIC
+    ? `img/${pag}.jpg`
+    : `/api/pagina.jpg?pagina=${pag}&testa=${testa}&lemma=${encodeURIComponent(v.lemma)}`;
+  /* statico: rettangoli rossi precompilati -> overlay SVG */
+  const rett = (STATIC && v.rettangoli && v.rettangoli[String(pag)]) || [];
+  const svg = rett.length
+    ? `<svg class="evid" viewBox="0 0 100 100" preserveAspectRatio="none">` +
+      rett.map(r => `<rect x="${r[0]}" y="${r[1]}" ` +
+        `width="${(r[2] - r[0]).toFixed(2)}" height="${(r[3] - r[1]).toFixed(2)}"/>`
+      ).join("") + `</svg>`
+    : "";
   aside.innerHTML = `
     <div class="cap">
       <span><b>p. ${pag}</b></span>
@@ -279,8 +364,8 @@ function disegnaFacsimile(v){
         ${facIdx + 1}/${pagine.length}
         <button type="button" id="fnext" aria-label="pagina successiva">›</button></span>` : ""}
     </div>
-    <img src="/api/pagina.jpg?pagina=${pag}&testa=${testa}&lemma=${encodeURIComponent(v.lemma)}"
-         alt="pagina ${pag}, parola evidenziata in rosso" loading="lazy">
+    <div class="pag"><img src="${src}"
+         alt="pagina ${pag}, parola evidenziata in rosso" loading="lazy">${svg}</div>
     <p class="didasc">Pagina originale con la voce evidenziata in rosso.</p>`;
   const p = $("#fprev"), n = $("#fnext");
   if(p) p.addEventListener("click", () => {

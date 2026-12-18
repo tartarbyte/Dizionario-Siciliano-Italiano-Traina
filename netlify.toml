@@ -1,0 +1,8 @@
+# Sito statico del mock-up: build intera su Netlify (rendering immagini
+# compreso), publish dalla cartella site/.
+[build]
+  command = "python3 -m pip install --user --quiet pymupdf && python3 build_site.py"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"

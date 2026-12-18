@@ -9,10 +9,13 @@ gate umano → LLM solo dove le regole non bastano (qui: nessun LLM).
 **Stato: MVP pronto (18/12/2026).** 4.797 pagine, 56.225 voci estratte,
 gate 50/50 sui confini.
 
-> **Vincoli.** Progetto personale e privato. Opera di A. Traina
-> (1835-1911): dominio pubblico, ma il file e' locale e il testo non si
-> pubblica, ridistribuisce o condivide. In git vanno solo codice,
-> documenti, `volumes.json` e gli esiti JSON del gate.
+**Tutto pubblico e open**: codice, pipeline e dataset sono su GitHub e
+il mock-up e' online (link qui sotto). Testo del vocabolario in pubblico
+dominio; estrazione e dati in CC BY 4.0; codice MIT — basta citare
+(vedi `LICENSE` e `CORPUS-LICENSE.md`).
+
+> **Sito**: <https://traina-vocabolario.netlify.app> ·
+> **Repo**: <https://github.com/tartarbyte/traina-progetto>
 
 ---
 
@@ -139,8 +142,14 @@ evidenziata in rosso**.
 - Dopo `build_mockup.py` riavviare il server (la connessione SQLite
   tiene il vecchio file).
 
-## 7. Licenza / uso
+## 7. Licenza / uso — tutto aperto
 
-Codice e documenti: progetto privato. Testo: dominio pubblico (Traina,
-†1911); file e' una copia locale dell'e-book LiberLiber. Nessuna
-ridistribuzione organizzata dal progetto.
+- **Codice** (pipeline, mock-up, build): MIT — `LICENSE`.
+- **Dataset ed estrazione** (`data/*.jsonl`, `checks/*.json`,
+  documentazione): CC BY 4.0 — `CORPUS-LICENSE.md`. Attribuzione:
+  Alessio Tartaro (tartarbyte), `github.com/tartarbyte/traina-progetto`.
+- **Testo del vocabolario**: pubblico dominio (A. Traina, †1911; e-book
+  LiberLiber; la scansione Internet Archive è Public Domain Mark 1.0).
+
+Il sito statico in `site/` e' un artefatto di `build_site.py`, non entra
+in git.

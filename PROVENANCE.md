@@ -14,8 +14,12 @@ Diario del progetto: fonti, date, misure, decisioni, gate.
 - Opera di A. Traina (1835-1911): **dominio pubblico**. Nessuno scraping:
   il progetto lavora su un file locale, quindi robots/rate-limit/UA non
   sono applicabili (a differenza di GDLI). Nessun testo esce dal disco.
-- Privato: `data/` e `logs/` non entrano in git; in git solo codice,
-  documenti, `volumes.json` e gli esiti del gate in `checks/*.json`.
+- In git: codice, documenti, `volumes.json`, **il PDF e i JSONL del
+  dataset** e gli esiti del gate in `checks/*.json`. Esclusi solo gli
+  artefatti rigenerabili (`site/`, `data/mockup.sqlite`, `logs/`,
+  render PNG/PDF del gate). Decisione del proprietario 18/12/2026:
+  **progetto interamente pubblico e open** (MIT + CC BY 4.0, testo in
+  pubblico dominio; vedi `CORPUS-LICENSE.md`).
 
 ## Misure di layout (18/12/2026, su 40-600 pagine campione)
 
@@ -56,6 +60,19 @@ Diario del progetto: fonti, date, misure, decisioni, gate.
 - Locuzioni/proverbi in MAIUSCOLO a corpo 10,4 (non bold): mai teste.
 - Note dell'editor dell'e-book (`2 Nel testo: …`): 4 righe, flag
   `nota_editoriale`, testo conservato.
+
+## Decisioni di pubblicazione (18/12/2026)
+
+- Proprietario: tutto pubblico e open — codice, pipeline, script e
+  **dataset completo** (`data/*.jsonl` + PDF) su GitHub pubblico.
+- Licenza: codice MIT, dataset/documenti CC BY 4.0 (solo attribuzione:
+  Alessio Tartaro / tartarbyte), testo Traina in pubblico dominio.
+- Hosting: GitHub (`tartarbyte/traina-progetto`) + Netlify (build da
+  `netlify.toml`, sito statico `build_site.py` -> `site/`); il mock-up
+  din locale (`mockup_server.py`) resta per lo sviluppo.
+- Le immagini delle pagine e i rettangoli rossi sono **derivati**: si
+  rigenerano con `build_site.py` (rettangoli precompilati in
+  `rettangoli` per scheda, overlay SVG lato client).
 
 ## Decisioni chiave
 

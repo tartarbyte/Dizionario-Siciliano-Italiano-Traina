@@ -1,5 +1,8 @@
-# dato grezzo e derivati: non entrano mai in git (solo codice/docs)
-data/
+# artefatti rigenerabili: mai nel repo
+# (invece il dato PUBBLICO - PDF e JSONL - sta in git: vedi CORPUS-LICENSE.md)
+data/mockup.sqlite
+site/
+.netlify/
 logs/
 .venv/
 __pycache__/
