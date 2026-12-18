@@ -5,7 +5,8 @@ Le **56.225 voci** del *Nuovo vocabolario siciliano-italiano* di
 PDF in pubblico dominio, rese navigabili da un sito con ricerca e
 **pagina originale della voce evidenziata in rosso**.
 
-> 🌐 **Sito**: <https://traina-vocabolario.netlify.app>
+> 🌐 **Sito**: <https://tartarbyte.github.io/Dizionario-Siciliano-Italiano-Traina/>
+> · alternativa Netlify: <https://traina-vocabolario-siciliano-italiano.netlify.app>
 > 📦 **Dataset**: `data/*.jsonl` in questo repository
 > 📜 **Licenza**: codice MIT · dati CC BY 4.0 · testo in pubblico dominio
 
@@ -92,9 +93,10 @@ netlify deploy --dir site --prod --no-build
 .venv/bin/python mockup_server.py --porta 8900   # -> http://127.0.0.1:8900/
 ```
 
-Il sito pubblico è l'artefatto di `build_site.py` (non è versionato);
-il push su GitHub con Netlify collegato lo rigenera a ogni commit
-(`netlify.toml`).
+Il sito è l'artefatto di `build_site.py` (non è versionato): lo
+ricostruisce e lo pubblica **GitHub Pages a ogni push** (workflow
+`.github/workflows/pages.yml`). `netlify.toml` offre lo stesso build
+anche su Netlify.
 
 ## Licenza e attribuzione
 
