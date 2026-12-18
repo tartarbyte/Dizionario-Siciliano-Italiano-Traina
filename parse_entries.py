@@ -45,7 +45,7 @@ FINE_RE = re.compile(r"^FINE\.?$")
 
 # POS del Traina (inventario misurato su 600 pagine)
 POS = (r"(?:s\.\s*[mf]\.(?:\s*e\s*[mf]\.)?|s\.[mf]\.|add\.|avv\.|"
-       r"v\.\s*[a-z]*\.?|"
+       r"v\.\s*(?:[Rr]ifl\.\s*)?(?:[a-z]{1,6}\.)?(?:\s+[a-z]{1,6}\.)?|"
        r"intr\.(?:\s*pass\.)?|tr\.|"
        r"pron\.|num\.|prep\.|cong\.|conj\.|interj\.|inter\.|part\.|loc\.|"
        r"n\.|art\.|agg\.|dim\.|sup\.|verb\.|accr\.|pegg\.|fem\.|modif\.|"

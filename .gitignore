@@ -5,5 +5,6 @@ logs/
 __pycache__/
 *.pyc
 checks/*.png
+checks/*.jpg
 checks/boundary-check.pdf
 checks/boundary-ko10.pdf

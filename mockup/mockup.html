@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Traina · vocabolario siciliano — mock-up</title>
+<style>
+:root{
+  --bg:#fbfaf7; --ink:#171614; --muted:#6d6a60; --line:#dbd7cc;
+  --accent:#7c1c1c; --soft:#f1eee6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#131312;--ink:#e8e5da;--muted:#9c988b;--line:#35332e;
+        --accent:#d69a9a;--soft:#1e1d1a;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:var(--sans);font-size:15px;line-height:1.5;
+     padding:0 20px 80px;}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;
+       cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:1.5px solid var(--accent);outline-offset:3px;}
+.small{font-size:12.5px;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px}
+sup{font-size:.6em;line-height:0}
+
+.wrap{max-width:1220px;margin:0 auto}
+.griglia{display:grid;grid-template-columns:220px minmax(0,1fr) 320px;
+         column-gap:38px;align-items:start}
+
+/* testata */
+.testata{grid-column:1;padding:26px 0 0;font-size:13px;letter-spacing:.16em;
+         text-transform:uppercase}
+.testata span{color:var(--muted);letter-spacing:.06em}
+.headmeta{grid-column:3;padding:26px 0 0;font-family:var(--mono);
+          font-size:11.5px;color:var(--muted);text-align:right}
+
+/* ricerca */
+.search{grid-column:2;margin:22px 0 0;border-bottom:1.5px solid var(--ink);
+        padding-bottom:6px}
+.search input{width:100%;border:0;background:none;color:var(--ink);
+  font-family:var(--serif);font-size:26px;line-height:1.25;padding:4px 0}
+.search input::placeholder{color:var(--muted);opacity:.75}
+.search input:focus{outline:none}
+.searchrow{display:flex;align-items:baseline;justify-content:space-between;
+           gap:16px}
+.modi{display:flex;gap:14px;font-size:12.5px;letter-spacing:.04em;
+      color:var(--muted);white-space:nowrap}
+.modi button{padding-bottom:2px;border-bottom:1.5px solid transparent}
+.modi button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* indice alfabetico (colonna sinistra) */
+.indice{grid-column:1;grid-row:2;position:sticky;top:12px;margin-top:24px;
+  max-height:calc(100vh - 30px);overflow-y:auto;padding-right:6px;
+  border-right:1px solid var(--line)}
+.lettera{position:sticky;top:0;background:var(--bg);font-family:var(--sans);
+  font-size:10.5px;letter-spacing:.14em;color:var(--muted);padding:10px 0 5px;
+  text-transform:uppercase}
+.voce-indice{display:block;width:100%;text-align:left;font-family:var(--serif);
+  font-size:15.5px;line-height:1.35;padding:1px 6px;border-left:2px solid transparent}
+.voce-indice:hover{color:var(--accent)}
+.voce-indice[aria-current="true"]{color:var(--accent);
+  border-left-color:var(--accent);background:var(--soft)}
+
+/* contenuto */
+main{grid-column:2;grid-row:2;padding:0 0 40px;min-width:0}
+.riga-risultati{margin:22px 0 0;padding:0;list-style:none;
+  border-top:1px solid var(--line)}
+.riga-risultati li{border-bottom:1px solid var(--line)}
+.riga-risultati button{display:flex;width:100%;text-align:left;
+  align-items:baseline;justify-content:space-between;gap:16px;padding:11px 2px}
+.riga-risultati button:hover .lemma{color:var(--accent)}
+.lemma{font-family:var(--serif);font-size:21px;line-height:1.25}
+.meta{font-family:var(--mono);font-size:11px;color:var(--muted);
+      white-space:nowrap}
+.esito-vuoto{padding:40px 0;font-family:var(--serif);font-size:19px;
+  font-style:italic;color:var(--muted)}
+
+.torna{display:inline-block;margin:24px 0 0;font-size:12.5px;
+       color:var(--muted)}
+.torna:hover{color:var(--ink)}
+h1{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.05;
+   margin:14px 0 0;letter-spacing:-.01em}
+.cat{font-family:var(--serif);font-style:italic;font-size:19px;
+     color:var(--muted);margin:6px 0 0}
+.etim{margin:20px 0 0;padding:0 0 0 16px;border-left:2px solid var(--line);
+      font-family:var(--serif);font-size:17px;line-height:1.55}
+.etim .etichetta{display:block;font-family:var(--sans);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:4px}
+.sensi{margin:28px 0 0}
+.senso{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:14px 0;
+       border-top:1px solid var(--line)}
+.senso .num{font-family:var(--serif);font-size:22px;color:var(--accent);
+            line-height:1.3}
+.senso .testo{font-family:var(--serif);font-size:19px;line-height:1.55}
+.cit{margin:12px 0 0;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.cit p{margin:0;font-family:var(--serif);font-style:italic;font-size:16.5px;
+       line-height:1.5}
+.cit .fonte{margin:3px 0 10px;font-family:var(--sans);font-size:12px;
+  color:var(--muted)}
+.cit .fonte b{font-weight:600;color:var(--ink)}
+details{margin:30px 0 0;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:12px;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--muted);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ "}
+details[open] summary::before{content:"− "}
+details .dati{margin:12px 0 0;font-family:var(--mono);font-size:11.5px;
+  color:var(--muted);line-height:1.8}
+details .dati b{color:var(--ink);font-weight:500}
+details pre{margin:14px 0 0;padding:14px 16px;background:var(--soft);
+  font-family:var(--mono);font-size:11.5px;line-height:1.55;
+  white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}
+
+/* facsimile (colonna destra) */
+.facsimile{grid-column:3;grid-row:2;position:sticky;top:12px;margin-top:24px}
+.facsimile[hidden]{display:none}
+.facsimile .cap{font-family:var(--mono);font-size:11px;color:var(--muted);
+                margin:0 0 8px;display:flex;justify-content:space-between;
+                gap:8px;align-items:baseline}
+.facsimile .cap b{color:var(--ink);font-weight:500}
+.facsimile .cap button{font-family:var(--mono);font-size:12px;color:var(--muted);
+                       padding:0 2px}
+.facsimile .cap button:hover{color:var(--accent)}
+.facsimile img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.facsimile .didasc{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+
+.parf{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.parf b{color:var(--ink);font-weight:600}
+.rimandi{margin:24px 0 0;font-size:15px;line-height:2}
+.rimandi .etichetta{font-family:var(--sans);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-right:8px}
+.rim{font-family:var(--serif);font-size:16px;color:var(--accent);
+  border-bottom:1px solid var(--line);margin:0 12px 4px 0}
+.rim:hover{border-bottom-color:var(--accent)}
+footer{grid-column:2;grid-row:3;margin-top:26px;border-top:1px solid var(--line);
+       padding-top:12px;font-size:12px;color:var(--muted)}
+
+@media (max-width:1080px){
+  .griglia{grid-template-columns:190px minmax(0,1fr);}
+  .headmeta{grid-column:2}
+  .facsimile{grid-column:2;grid-row:4;position:static;max-width:360px}
+  footer{grid-column:2}
+}
+@media (max-width:700px){
+  body{padding:0 14px 60px}
+  .griglia{grid-template-columns:minmax(0,1fr)}
+  .testata{grid-column:1}
+  .search{grid-column:1}
+  .headmeta{grid-column:1;text-align:left;padding-top:4px}
+  main{grid-row:3}
+  .indice{grid-row:4;position:static;max-height:220px;border-right:0;
+          border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facsimile{grid-row:5;position:static}
+  footer{grid-column:1}
+  h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="griglia">
+  <div class="testata">Traina <span>· siciliano-italiano</span></div>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Cerca un lemma" aria-label="Cerca un lemma">
+    <div class="searchrow">
+      <div class="modi" role="group" aria-label="Campo di ricerca">
+        <button type="button" data-modo="lemma" aria-pressed="true">Lemma</button>
+        <button type="button" data-modo="testo" aria-pressed="false">Testo</button>
+      </div>
+      <span class="small" id="conteggio"></span>
+    </div>
+  </div>
+  <div class="headmeta" id="headmeta"></div>
+
+  <nav class="indice" id="indice" aria-label="Indice alfabetico delle voci"></nav>
+  <main id="vista"></main>
+  <aside class="facsimile" id="facsimile" hidden aria-label="Pagina originale"></aside>
+  <footer><span id="piedieriga"></span></footer>
+ </div>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+let modo = "lemma";
+let offset = 0;
+let vociIndice = [];
+
+const ROMANI = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI",
+  "XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+function volRomano(n){ return ROMANI[n] || String(n); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+/* omografi stampati con il numero in apice: "buòno1" -> buòno¹ */
+function lemmaHtml(s){
+  return esc(s).replace(/(\d+)$/, "<sup>$1</sup>");
+}
+function fmtPagine(s){
+  const p = String(s || "").split(",").filter(Boolean);
+  if(!p.length) return "—";
+  if(p.length === 1) return "p. " + p[0];
+  return "p. " + p[0] + "–" + p[p.length - 1];
+}
+function hyphen(s){
+  return String(s || "").replace(/\u00ad/g, "").replace(/-\n(?=[a-zà-öø-ÿ])/g, "");
+}
+async function api(path){
+  const r = await fetch(path);
+  if(!r.ok) throw new Error("errore " + r.status);
+  return r.json();
+}
+
+/* ---------- indice alfabetico completo (colonna sinistra) ---------- */
+function disegnaIndiceCompleto(){
+  let html = "", prev = "";
+  for(const v of vociIndice){
+    const ini = v.ini || (v.lemma[0] || "#").toUpperCase();
+    if(ini !== prev){ html += `<div class="lettera">${esc(ini)}</div>`; prev = ini; }
+    html += `<button type="button" class="voce-indice" data-id="${v.id}">${lemmaHtml(v.lemma)}</button>`;
+  }
+  const nav = $("#indice");
+  nav.innerHTML = html;
+  nav.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-id]");
+    if(b) location.hash = "#voce/" + b.dataset.id;
+  });
+}
+function segnaCorrente(id){
+  document.querySelectorAll(".voce-indice[aria-current]").forEach(b =>
+    b.removeAttribute("aria-current"));
+  if(id == null) return;
+  const b = document.querySelector(`.voce-indice[data-id="${id}"]`);
+  if(b){
+    b.setAttribute("aria-current", "true");
+    b.scrollIntoView({block: "nearest"});
+  }
+}
+
+/* ---------- facsimile della pagina (colonna destra) ---------- */
+let facIdx = 0;
+function mostraFacsimile(v){
+  const aside = $("#facsimile");
+  const pagine = (v.pagine || []).map(Number);
+  if(!pagine.length){ aside.hidden = true; return; }
+  facIdx = Math.max(0, pagine.indexOf(v.pagina_inizio));
+  disegnaFacsimile(v);
+}
+/* testa stampata da cercare in rosso sulla pagina */
+function testaStampata(v){
+  const i = (v.intestazione || "").search(/[.,:!?]/);
+  return i > 0 ? v.intestazione.slice(0, i).trim() : (v.intestazione || v.lemma || "");
+}
+function disegnaFacsimile(v){
+  const aside = $("#facsimile");
+  const pagine = (v.pagine || []).map(Number);
+  const pag = pagine[facIdx];
+  const seq = pag + offset;
+  const multi = pagine.length > 1;
+  aside.hidden = false;
+  const testa = encodeURIComponent(testaStampata(v));
+  aside.innerHTML = `
+    <div class="cap">
+      <span><b>p. ${pag}</b></span>
+      ${multi ? `<span><button type="button" id="fprev" aria-label="pagina precedente">‹</button>
+        ${facIdx + 1}/${pagine.length}
+        <button type="button" id="fnext" aria-label="pagina successiva">›</button></span>` : ""}
+    </div>
+    <img src="/api/pagina.jpg?pagina=${pag}&testa=${testa}&lemma=${encodeURIComponent(v.lemma)}"
+         alt="pagina ${pag}, parola evidenziata in rosso" loading="lazy">
+    <p class="didasc">Pagina originale con la voce evidenziata in rosso.</p>`;
+  const p = $("#fprev"), n = $("#fnext");
+  if(p) p.addEventListener("click", () => {
+    if(facIdx > 0){ facIdx--; disegnaFacsimile(v); }
+  });
+  if(n) n.addEventListener("click", () => {
+    if(facIdx < pagine.length - 1){ facIdx++; disegnaFacsimile(v); }
+  });
+}
+
+/* ---------- lista risultati della ricerca ---------- */
+function disegnaIndice(dati){
+  const v = $("#vista");
+  const q = dati.q || "";
+  $("#conteggio").textContent = q
+    ? `${dati.totale} risultati`
+    : "prime voci in ordine alfabetico";
+  if(!dati.voci.length){
+    v.innerHTML = `<p class="esito-vuoto">Nessuna voce per «${esc(q)}».</p>`;
+    return;
+  }
+  v.innerHTML = '<ol class="riga-risultati">' + dati.voci.map(x => `
+    <li><button type="button" data-id="${x.id}">
+      <span class="lemma">${lemmaHtml(x.lemma)}</span>
+      <span class="meta">${x.n_sensi} sensi · ${x.n_rim} rim. · ${esc(fmtPagine(x.pagine))}</span>
+    </button></li>`).join("") + "</ol>";
+  v.querySelectorAll("button[data-id]").forEach(b =>
+    b.addEventListener("click", () => { location.hash = "#voce/" + b.dataset.id; }));
+}
+
+/* parentetici classificati del senso: fonti, luoghi, etim., altri */
+function notaParentetici(s){
+  const p = s.parentetici || [];
+  if(!p.length) return "";
+  const gruppi = {};
+  for(const x of p){ (gruppi[x.tipo] = gruppi[x.tipo] || []).push(x.testo); }
+  const label = {fonte:"fonti citate", luogo:"luoghi", etimologia:"etim.",
+                 altro:"altri parentetici"};
+  const righe = Object.entries(gruppi).map(([k, arr]) =>
+    `<b>${esc(label[k] || k)}:</b> ${arr.map(t => esc(t)).join(" · ")}`);
+  return `<div class="parf">${righe.join("<br>")}</div>`;
+}
+
+function disegnaVoce(v){
+  const cat = v.intestazione || "";   /* testa come stampata (lemma + categoria) */
+  const flags = (v.flag || []);
+  const rim = (v.rimandi || []);
+  const sensi = (v.sensi || []).map(s => `
+    <div class="senso">
+      <div class="num">${s.n}.</div>
+      <div>
+        <div class="testo">${esc(hyphen(s.definizione).replace(/\n+/g, " ").trim())}</div>
+        ${notaParentetici(s)}
+      </div>
+    </div>`).join("");
+  $("#vista").innerHTML = `
+    <a class="torna" href="#/">← indice</a>
+    <h1>${lemmaHtml(v.lemma)}</h1>
+    ${cat ? `<p class="cat">${esc(cat)}</p>` : ""}
+    ${v.etimologia ? `<div class="etim"><span class="etichetta">Etimologia</span>${esc(hyphen(v.etimologia).replace(/\n+/g, " ").trim())}</div>` : ""}
+    <div class="sensi">${sensi || '<p class="esito-vuoto">Nessun senso estratto.</p>'}</div>
+    ${rim.length ? `<div class="rimandi"><span class="etichetta">Rimandi</span>${
+      rim.map(t => `<button type="button" class="rim" data-rim="${esc(t)}">V. ${esc(t)}</button>`).join("")
+    }</div>` : ""}
+    <details>
+      <summary>Dati di estrazione</summary>
+      <div class="dati">
+        <b>pagine</b> ${esc((v.pagine || []).join(", "))} ·
+        <b>pagina inizio</b> ${esc(v.pagina_inizio)} ·
+        <b>folio</b> ${esc(v.folio_inizio)}<br>
+        <b>Metodo</b> ${esc(v.metodo || "—")} ·
+        <b>confidenza confini</b> ${esc(v.confidenza_confini)} ·
+        <b>confidenza</b> ${esc(v.confidenza)} ·
+        <b>coda revisione</b> ${v.coda_llm ? "sì" : "no"}<br>
+        <b>Flag</b> ${flags.length ? esc(flags.join(", ")) : "nessuno"}
+      </div>
+      <pre>${esc(v.testo_integrale || "")}</pre>
+    </details>`;
+  $("#vista").querySelectorAll("[data-rim]").forEach(b =>
+    b.addEventListener("click", () => cercaLemma(b.dataset.rim)));
+  segnaCorrente(v.id);
+  mostraFacsimile(v);
+  window.scrollTo({top: 0});
+}
+
+async function mostraIndice(q){
+  const dati = await api(`/api/indice?q=${encodeURIComponent(q)}&modo=${modo}`);
+  disegnaIndice(dati);
+}
+
+async function routing(){
+  const h = location.hash || "#/";
+  if(h.startsWith("#voce/")){
+    const id = h.slice(6);
+    try{
+      const v = await api("/api/voce?id=" + encodeURIComponent(id));
+      v.id = Number(id);
+      disegnaVoce(v);
+    }catch(e){
+      $("#vista").innerHTML = `<p class="esito-vuoto">Voce non trovata.</p>`;
+      $("#facsimile").hidden = true;
+    }
+  } else {
+    $("#facsimile").hidden = true;
+    segnaCorrente(null);
+    await mostraIndice($("#q").value);
+  }
+}
+
+async function ricerca(){
+  if(location.hash.startsWith("#voce/")) history.replaceState(null, "", "#/");
+  const dati = await api(`/api/indice?q=${encodeURIComponent($("#q").value)}&modo=${modo}`);
+  disegnaIndice(dati);
+}
+function cercaLemma(t){
+  modo = "lemma";
+  document.querySelectorAll("[data-modo]").forEach(x =>
+    x.setAttribute("aria-pressed", String(x.dataset.modo === "lemma")));
+  $("#q").value = t;
+  ricerca();
+}
+let timer = null;
+$("#q").addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(ricerca, 160);
+});
+document.querySelectorAll("[data-modo]").forEach(b => {
+  b.addEventListener("click", async () => {
+    modo = b.dataset.modo;
+    document.querySelectorAll("[data-modo]").forEach(x =>
+      x.setAttribute("aria-pressed", String(x === b)));
+    $("#q").placeholder = modo === "lemma"
+      ? "Cerca un lemma" : "Cerca nel testo delle definizioni";
+    history.replaceState(null, "", "#/");
+    const dati = await api(`/api/indice?q=${encodeURIComponent($("#q").value)}&modo=${modo}`);
+    disegnaIndice(dati);
+  });
+});
+
+async function avvio(){
+  try{
+    const s = await api("/api/stat");
+    offset = s.offset || 0;
+    $("#headmeta").textContent =
+      `${s.voci.toLocaleString("it-IT")} voci · ${s.sensi.toLocaleString("it-IT")} sensi · ${s.rimandi.toLocaleString("it-IT")} rimandi`;
+    $("#piedieriga").textContent =
+      "Traina, Nuovo vocabolario siciliano-italiano · estratto locale · uso privato · mock-up";
+  }catch(e){}
+  try{
+    vociIndice = await api("/api/lemmi");
+    disegnaIndiceCompleto();
+  }catch(e){}
+  routing();
+}
+window.addEventListener("hashchange", routing);
+avvio();
+</script>
+</body>
+</html>

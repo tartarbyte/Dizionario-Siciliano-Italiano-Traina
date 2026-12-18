@@ -115,7 +115,31 @@ dell'editor escluse. Nessun LLM: la coda di revisione e' a 44 voci.
 - `pos` null su rimandi e su teste senza categoria stampata.
 - Note dell'editor dell'e-book (4) conservate nel testo + flag.
 
-## 6. Licenza / uso
+## 6. Mock-up
+
+Lettore web in locale: indice alfabetico completo (56.225 voci), ricerca
+lemma/testo (FTS5), scheda voce e **pagina originale con la parola
+evidenziata in rosso**.
+
+```bash
+.venv/bin/python build_mockup.py            # -> data/mockup.sqlite (66 MB)
+.venv/bin/python mockup_server.py --porta 8900
+# -> http://127.0.0.1:8900/
+```
+
+- `mockup/mockup.html` — design "asciutto": serif per il testo, un solo
+  accento rosso scuro, hairline, chiaro/scuro da `prefers-color-scheme`.
+- `/api/pagina.jpg?pagina=&testa=&lemma=` renderizza dal **PDF locale** e
+  disegna i rettangoli rossi sulle occorrenze della testa (pymupdf
+  `search_for` + pixel del pixmap). La scansione archive.org
+  (`bub_gb_qIBWAAAAcAAJ`, ed. 1868) ha paginazione diversa (1.180 pp.
+  contro 4.797): non e' allineata alle voci, quindi non usata.
+- Voce multipagina: frecce `‹ n/N ›` sul facsimile; click su un rimando =
+  ricerca del bersaglio.
+- Dopo `build_mockup.py` riavviare il server (la connessione SQLite
+  tiene il vecchio file).
+
+## 7. Licenza / uso
 
 Codice e documenti: progetto privato. Testo: dominio pubblico (Traina,
 †1911); file e' una copia locale dell'e-book LiberLiber. Nessuna
