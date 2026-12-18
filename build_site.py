@@ -40,6 +40,7 @@ HTML = ROOT / "mockup" / "mockup.html"
 SITE_URL = (os.environ.get("SITE_URL")
             or "https://tartarbyte.github.io/Dizionario-Siciliano-Italiano-Traina/"
             ).rstrip("/") + "/"
+GH_PAGES_URL = "https://tartarbyte.github.io/Dizionario-Siciliano-Italiano-Traina/"
 NETLIFY_URL = "https://traina-vocabolario-siciliano-italiano.netlify.app/"
 
 
@@ -175,10 +176,12 @@ def main():
     # robots.txt + sitemap.xml (SPA con router ad hash: l'unico URL
     # indicizzabile e' la home; le schede vivono in #voce/<id>)
     oggi = datetime.date.today().isoformat()
+    sitemap_url = [SITE_URL] + [u for u in (NETLIFY_URL, GH_PAGES_URL)
+                                if u != SITE_URL]
     (SITE / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\n\n"
-        f"Sitemap: {SITE_URL}sitemap.xml\n"
-        f"Sitemap: {NETLIFY_URL}sitemap.xml\n", encoding="utf-8")
+        "User-agent: *\nAllow: /\n\n" +
+        "".join(f"Sitemap: {u}sitemap.xml\n" for u in sitemap_url),
+        encoding="utf-8")
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
