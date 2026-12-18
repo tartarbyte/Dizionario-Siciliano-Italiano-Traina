@@ -9,5 +9,6 @@ __pycache__/
 *.pyc
 checks/*.png
 checks/*.jpg
+checks/*.webp
 checks/boundary-check.pdf
 checks/boundary-ko10.pdf
