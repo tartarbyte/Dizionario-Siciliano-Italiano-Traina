@@ -243,10 +243,18 @@ footer{grid-column:2;grid-row:3;margin-top:26px;border-top:1px solid var(--line)
 
 @media (max-width:1080px){
   .griglia{grid-template-columns:190px minmax(0,1fr);}
-  .headmeta{grid-column:2}
+  /* Il facsimile sta SOPRA la scheda: fra 769 e 1080px non esiste il
+     pulsante «Mostra» (è solo per il telefono), quindi la pagina con il
+     lemma in rosso deve vedersi subito, non a fine voce. L'indice
+     (~100vh) abbraccia le tre righe di destra. */
+  .testata-hdr{grid-column:1;grid-row:1}
+  .search{grid-column:2;grid-row:1}
+  .headmeta{grid-column:2;grid-row:2}
+  .indice-wrap{grid-column:1;grid-row:2 / span 3}
   .facsimile{grid-column:2;grid-row:3;position:static;max-width:360px;
-             margin-top:28px}
-  footer{grid-column:2;grid-row:4}
+             margin-top:8px}
+  main{grid-column:2;grid-row:4}
+  footer{grid-column:2;grid-row:5}
 }
 
 /* tablet / mobile: colonna unica, ricerca sticky, indice collassabile,
@@ -706,11 +714,22 @@ $("#indice").addEventListener("scroll", () => {
 });
 window.addEventListener("resize", () => {
   if(idxRaf) return;
-  idxRaf = requestAnimationFrame(() => { idxRaf = 0; idxRender(); });
+  idxRaf = requestAnimationFrame(() => {
+    idxRaf = 0; posizionaFacsimile(); idxRender();
+  });
 });
 
 /* ---------- facsimile della pagina (colonna destra) ---------- */
 let facIdx = 0;
+/* Ordine DOM = ordine visivo: fra 769 e 1080px il facsimile sta SOPRA la
+   scheda (va prima di <main>), altrove dopo (colonna destra >1080, mobile
+   <=768 dove lo sposta il CSS con order). */
+function posizionaFacsimile(){
+  const aside = $("#facsimile"), main = $("#vista");
+  const sopra = window.innerWidth > 768 && window.innerWidth <= 1080;
+  if(sopra){ if(aside.nextElementSibling !== main) main.before(aside); }
+  else if(main.nextElementSibling !== aside) main.after(aside);
+}
 function mostraFacsimile(v){
   const aside = $("#facsimile");
   const pagine = (v.pagine || []).map(Number);
@@ -949,6 +968,7 @@ function disegnaVoce(v){
     if(facAperto) aside.scrollIntoView({behavior: "smooth", block: "start"});
   });
   segnaCorrente(v.id);
+  posizionaFacsimile();
   mostraFacsimile(v);
   window.scrollTo({top: 0});
   $("#scheda").focus({preventScroll: true});
