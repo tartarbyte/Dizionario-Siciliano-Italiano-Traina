@@ -151,5 +151,23 @@ evidenziata in rosso**.
 - **Testo del vocabolario**: pubblico dominio (A. Traina, †1911; e-book
   LiberLiber; la scansione Internet Archive è Public Domain Mark 1.0).
 
-Il sito statico in `site/` e' un artefatto di `build_site.py`, non entra
-in git.
+## 8. Pubblicazione
+
+- **Repo**: <https://github.com/tartarbyte/traina-progetto> (pubblico:
+  codice + `data/` con PDF e JSONL — vedi `CORPUS-LICENSE.md`).
+- **Sito**: <https://traina-vocabolario.netlify.app> — artefatto statico
+  di `build_site.py` (`site/`, non in git).
+
+```bash
+# build statica locale (≈4 min: renderizza 4.797 immagini + JSON + rettangoli)
+python3 build_site.py            # (nel venv: .venv/bin/python)
+netlify deploy --dir site --prod --no-build     # deploy CLI
+
+# oppure build su Netlify a ogni push: nel progetto Netlify
+# "traina-vocabolario" -> Settings -> Connect repository -> tartarbyte/traina-progetto
+# (serve un'autorizzazione GitHub una tantum; poi ogni push su main
+#  rigenera e ripubblica il sito, ~5 min, vedi netlify.toml)
+```
+
+Il mock-up in locale (API + rendering a richiesta) resta disponibile con
+`mockup_server.py --porta 8900` per lo sviluppo.
