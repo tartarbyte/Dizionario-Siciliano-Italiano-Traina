@@ -55,9 +55,19 @@ node tests/ricerca.test.cjs        # ricerca (richiede site/ costruito)
 ```
 
 Deploy: `git push` su `main` → workflow `.github/workflows/pages.yml`
-ricostruisce e pubblica; Netlify fa lo stesso con `netlify.toml`.
+ricostruisce e pubblica su GitHub Pages. **Netlify non è collegato al
+repo**: il push NON aggiorna Netlify, va pubblicato dal locale (il CLI
+eseguirebbe `build.command` con l'interprete ambientale, senza pymupdf):
+
+```bash
+SITE_URL="https://traina-vocabolario-siciliano-italiano.netlify.app/" \
+  .venv/bin/python build_site.py    # SITE_URL obbligatorio, sennò canonical/OG/sitemap puntano a GitHub Pages
+netlify deploy --dir site --prod --no-build
+```
+
 `SITE_URL` (env) decide canonical/Open Graph/JSON-LD/sitemap del deploy;
-default = GitHub Pages, Netlify la sovrascrive nel suo `netlify.toml`.
+default = GitHub Pages. Verifica dopo ogni deploy: leggere `index.html`
+dal vivo e controllare `rel="canonical"` del proprio host.
 
 ## I dati del sito (`site/data/`)
 
