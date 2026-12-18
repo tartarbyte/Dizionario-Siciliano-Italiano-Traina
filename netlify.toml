@@ -6,3 +6,25 @@
 
 [build.environment]
   PYTHON_VERSION = "3.12"
+  # canonical, Open Graph, JSON-LD e sitemap puntano al dominio di questo
+  # deploy (GitHub Pages usa il valore di default di build_site.py)
+  SITE_URL = "https://traina-vocabolario-siciliano-italiano.netlify.app/"
+
+# Cache: le pagine renderizzate non cambiano mai, i JSON cambiano solo a
+# ogni build (quindi si riconvalidano sempre: costo = ETag 304).
+# Gli asset non hanno l'hash nel nome, per questo non si usa "immutable".
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

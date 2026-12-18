@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test di accessibilità — Traina</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;line-height:1.5}
+iframe{width:100%;height:700px;border:1px solid #bbb;margin-top:12px}
+pre{background:#f4f2ec;padding:14px;overflow:auto;white-space:pre-wrap}
+.ok{color:#0a6b2d}.ko{color:#a11}
+h2{margin:24px 0 4px}
+code{background:#f4f2ec;padding:1px 4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Test di accessibilità e reflow (axe-core)</h1>
+<p>Aprire da un server locale nella root del repo:</p>
+<pre>python3 -m http.server 8123
+# poi  http://127.0.0.1:8123/tests/a11y.html</pre>
+<p>Audit su <code>site/index.html</code> a 1280, 768 e 320 px + controllo
+overflow orizzontale. Serve rete: axe-core viene caricato dal CDN
+<b>dentro il frame</b> (dal parent axe non analizza gli iframe).</p>
+
+<iframe id="f" src="../site/index.html" title="sito Traina da auditare"></iframe>
+<h2>Esito</h2>
+<pre id="out">attesa…</pre>
+</main>
+
+<script>
+const out = document.getElementById("out");
+const f = document.getElementById("f");
+const AXE_CDN = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js";
+const aspetta = ms => new Promise(r => setTimeout(r, ms));
+
+async function documentoPronto(){
+  for(let i = 0; i < 60; i++){
+    try{
+      const d = f.contentDocument;
+      if(d && d.querySelector("#idx-win a")) return d;
+    }catch(e){ /* non ancora caricato */ }
+    await aspetta(250);
+  }
+  throw new Error("il frame non ha mai finito di caricare site/index.html");
+}
+
+/* axe deve vivere nel documento che analizza */
+function caricaAxe(){
+  const win = f.contentWindow, doc = f.contentDocument;
+  if(win.axe) return Promise.resolve(win.axe);
+  return new Promise((res, rej) => {
+    const s = doc.createElement("script");
+    s.src = AXE_CDN;
+    s.onload = () => res(win.axe);
+    s.onerror = () => rej(new Error("axe-core non caricato (serve rete)"));
+    doc.head.appendChild(s);
+  });
+}
+
+async function run(){
+  out.textContent = "";
+  let axe = null, violazioni = 0, overflow = 0;
+  for(const w of [1280, 768, 320]){
+    f.style.width = w + "px";
+    await aspetta(500);
+    const d = await documentoPronto();
+    const larg = d.documentElement.scrollWidth;
+    const view = f.contentWindow.innerWidth;
+    const okW = larg <= view + 1;
+    if(!okW) overflow++;
+    out.textContent += `— viewport ${w}px: contenuto ${larg}px / finestra ` +
+      `${view}px ${okW ? "OK" : "OVERFLOW ORIZZONTALE"}\n`;
+    if(!axe) axe = await caricaAxe();
+    const res = await axe.run(d);
+    violazioni += res.violations.length;
+    if(!res.violations.length) out.textContent += "  axe: nessuna violazione\n";
+    for(const v of res.violations){
+      out.textContent += `  axe [${v.impact}] ${v.id}: ${v.help} — ` +
+        `${v.nodes.length} nodo/i\n`;
+      for(const n of v.nodes.slice(0, 3))
+        out.textContent += `      ${n.target.join(" ")}\n`;
+    }
+  }
+  out.textContent += "\n" + ((violazioni === 0 && overflow === 0)
+    ? "RISULTATO: PASS — 0 violazioni axe, 0 overflow su 3 viewport"
+    : `RISULTATO: FAIL — ${violazioni} violazioni axe, ` +
+      `${overflow} viewport con overflow`);
+  out.className = (violazioni === 0 && overflow === 0) ? "ok" : "ko";
+}
+
+window.addEventListener("load", () => run().catch(e => {
+  out.textContent = "errore: " + e.message;
+  out.className = "ko";
+}));
+</script>
+</body>
+</html>
