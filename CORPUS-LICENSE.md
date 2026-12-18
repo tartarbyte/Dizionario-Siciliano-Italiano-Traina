@@ -22,7 +22,7 @@ Puoi usarli liberamente, anche commercialmente, a patto di riconoscere
 l'autore:
 
 > Estrazione e dataset: Alessio Tartaro (tartarbyte) —
-> `github.com/tartarbyte/traina-progetto`, da A. Traina,
+> `github.com/tartarbyte/Dizionario-Siciliano-Italiano-Traina`, da A. Traina,
 > *Nuovo vocabolario siciliano-italiano* (e-book LiberLiber).
 
 ## Codice (MIT)

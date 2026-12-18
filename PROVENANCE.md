@@ -67,7 +67,7 @@ Diario del progetto: fonti, date, misure, decisioni, gate.
   **dataset completo** (`data/*.jsonl` + PDF) su GitHub pubblico.
 - Licenza: codice MIT, dataset/documenti CC BY 4.0 (solo attribuzione:
   Alessio Tartaro / tartarbyte), testo Traina in pubblico dominio.
-- Hosting: GitHub (`tartarbyte/traina-progetto`) + Netlify (build da
+- Hosting: GitHub (`tartarbyte/Dizionario-Siciliano-Italiano-Traina`) + Netlify (build da
   `netlify.toml`, sito statico `build_site.py` -> `site/`); il mock-up
   din locale (`mockup_server.py`) resta per lo sviluppo.
 - Le immagini delle pagine e i rettangoli rossi sono **derivati**: si

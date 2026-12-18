@@ -15,7 +15,7 @@ dominio; estrazione e dati in CC BY 4.0; codice MIT — basta citare
 (vedi `LICENSE` e `CORPUS-LICENSE.md`).
 
 > **Sito**: <https://traina-vocabolario.netlify.app> ·
-> **Repo**: <https://github.com/tartarbyte/traina-progetto>
+> **Repo**: <https://github.com/tartarbyte/Dizionario-Siciliano-Italiano-Traina>
 
 ---
 
@@ -147,13 +147,13 @@ evidenziata in rosso**.
 - **Codice** (pipeline, mock-up, build): MIT — `LICENSE`.
 - **Dataset ed estrazione** (`data/*.jsonl`, `checks/*.json`,
   documentazione): CC BY 4.0 — `CORPUS-LICENSE.md`. Attribuzione:
-  Alessio Tartaro (tartarbyte), `github.com/tartarbyte/traina-progetto`.
+  Alessio Tartaro (tartarbyte), `github.com/tartarbyte/Dizionario-Siciliano-Italiano-Traina`.
 - **Testo del vocabolario**: pubblico dominio (A. Traina, †1911; e-book
   LiberLiber; la scansione Internet Archive è Public Domain Mark 1.0).
 
 ## 8. Pubblicazione
 
-- **Repo**: <https://github.com/tartarbyte/traina-progetto> (pubblico:
+- **Repo**: <https://github.com/tartarbyte/Dizionario-Siciliano-Italiano-Traina> (pubblico:
   codice + `data/` con PDF e JSONL — vedi `CORPUS-LICENSE.md`).
 - **Sito**: <https://traina-vocabolario.netlify.app> — artefatto statico
   di `build_site.py` (`site/`, non in git).
@@ -164,7 +164,7 @@ python3 build_site.py            # (nel venv: .venv/bin/python)
 netlify deploy --dir site --prod --no-build     # deploy CLI
 
 # oppure build su Netlify a ogni push: nel progetto Netlify
-# "traina-vocabolario" -> Settings -> Connect repository -> tartarbyte/traina-progetto
+# "traina-vocabolario" -> Settings -> Connect repository -> tartarbyte/Dizionario-Siciliano-Italiano-Traina
 # (serve un'autorizzazione GitHub una tantum; poi ogni push su main
 #  rigenera e ripubblica il sito, ~5 min, vedi netlify.toml)
 ```
