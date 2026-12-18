@@ -1,0 +1,122 @@
+# Traina strutturato — progetto privato
+
+Estrazione deterministica del **Nuovo vocabolario siciliano-italiano** di
+Antonino Traina (e-book LiberLiber, PDF con text locale) in un corpus
+JSONL strutturato. Replica sul Traina del metodo del progetto GDLI
+(`~/gdli-progetto`): geometria → regole tipografiche → confidenza →
+gate umano → LLM solo dove le regole non bastano (qui: nessun LLM).
+
+**Stato: MVP pronto (18/12/2026).** 4.797 pagine, 56.225 voci estratte,
+gate 50/50 sui confini.
+
+> **Vincoli.** Progetto personale e privato. Opera di A. Traina
+> (1835-1911): dominio pubblico, ma il file e' locale e il testo non si
+> pubblica, ridistribuisce o condivide. In git vanno solo codice,
+> documenti, `volumes.json` e gli esiti JSON del gate.
+
+---
+
+## 1. Numeri del corpus (al 18/12/2026)
+
+| | |
+|---|---|
+| pagine | 4.797 (corpo da p. 28; Avvertenza Supp. esclusa p. 4653-54) |
+| **voci** | **56.225** |
+| rimandi (`V. X`) | 12.680 (22,6%) con 14.990 bersagli |
+| sensi (segmenti `||`) | 89.088 (1,58 per voce) |
+| parentetici | 6.942 → etimologie 438 · fonti 3.529 · luoghi 294 · altro 2.681 |
+| voci con citazione (fonte) | 3.357 (6,0%) |
+| categorie stampate | su 40.970 voci (72,9%); senza categoria 2.575 + rimandi |
+| **coda di revisione** | **44 (0,08%)** |
+| confini verificati | gate 50/50 (`checks/boundary-check-results.json`) |
+
+Dettaglio: `logs/summary.txt` (generato da `summarize_corpus.py`).
+
+## 2. Pipeline
+
+```
+extract_spans.py       -> data/pagine.jsonl    (righe con bbox, bold, folio)
+parse_entries.py       -> data/voci.jsonl      (confini: lemma, intestazione,
+                                        pos, testo_integrale, flag)
+structure_entries.py   -> data/voci-strutturate.jsonl (sensi ||, parentetici
+                                        classificati, rimandi, confidenza)
+validate_entries.py    -> logs/validate.log    (ordine, confini persi, duplicati)
+summarize_corpus.py    -> logs/summary.txt
+make_boundary_check.py -> checks/boundary-check.pdf|.json (gate umano)
+redo_all.sh            -> rigenera tutto
+```
+
+### Comandi
+
+```bash
+uv venv --python /usr/bin/python3 .venv
+uv pip install --python .venv/bin/python pymupdf
+
+.venv/bin/python extract_spans.py data/traina_nuovo_vocabolario_siciliano.pdf \
+    --volumes volumes.json > data/pagine.jsonl
+.venv/bin/python parse_entries.py data/pagine.jsonl > data/voci.jsonl
+.venv/bin/python structure_entries.py data/voci.jsonl > data/voci-strutturate.jsonl
+.venv/bin/python validate_entries.py data/voci.jsonl
+.venv/bin/python summarize_corpus.py > logs/summary.txt
+./redo_all.sh          # rigenerazione totale
+```
+
+## 3. Schema dei record (JSONL)
+
+### `data/voci.jsonl` — confini (layer 1)
+
+`lemma` (normalizzato) · `intestazione` (testa come stampata) · `pos`
+(categoria stampata o null) · `pagina_inizio`, `pagine`, `folio_inizio`,
+`foli`, `seq_inizio` · `testo_integrale` (**sempre tutto il testo**,
+sillabazione ricucita) · `flag` · `confidenza_confini` (0.95 / 0.6) ·
+`metodo`.
+
+**Flag**: `rimando`, `testa_senza_categoria`, `testa_a_cavallo_riga`,
+`testa_minuscola`, `nota_editoriale`, `voce_molto_breve` (strutturali,
+non abbassano la confidenza); `testa_non_riconosciuta`,
+`voce_enorme_verificare_confini` (qualita', vanno in coda).
+
+### `data/voci-strutturate.jsonl` — layer 2
+
+Tutto il layer 1, piu':
+
+- `etimologia`: primo parentetico di tipo etimologia (o null);
+- `sensi[]`: segmenti separati da `||` — `{n, definizione, parentetici[],
+  citazioni[], testo_senso}`; **`n` = ordine di stampa (derivato: il
+  Traina non numera i sensi)**;
+- `parentetici[]`: `{testo, tipo}` con tipo `etimologia|fonte|luogo|altro`
+  (classificazione derivata, `testo` e' quello stampato);
+- `citazioni[]`: `{fonte, testo}` (i parentetici di tipo fonte);
+- `rimandi[]`: bersagli `V. X` / `Lo stesso che X` trovati nel testo;
+- `residuo` (sempre vuoto: la segmentazione `||` copre tutto),
+  `confidenza`, `coda_llm`.
+
+## 4. Come funziona il taglio delle voci
+
+Tarature in `PROVENANCE.md`. In breve: testa = riga **bold o rientrata
+≥8 pt** che matcha una forma di testa (`Lemma. POS`, `Lemma POS`,
+varianti con virgola/parentetici/esclamazioni, `V. X`, …). Recupero a
+tre stadi per le teste spezzate (unione per trattino di riga, categoria
+a cavallo riga, taglio di sicurezza con flag). Il folio in fondo viene
+staccato dal corpo; titoli di sezione (lettera centrata) e note
+dell'editor escluse. Nessun LLM: la coda di revisione e' a 44 voci.
+
+## 5. Limiti noti
+
+- 811 "inversioni" alfabetiche = **ordine di stampa reale** del libro
+  (accenti à, j/i, esclamazioni in fondo sezione) + restart del
+  Supplemento: verificato su casi, non e' un errore del parser.
+- Lemmi duplicati (1.361 chiavi): omografi genuini (`àbbacu`/`abbacu`).
+- Etimologie solo quando stampate fra parentesi (0,8%): il Traina le
+  scrive raramente in quel modo (spesso "dal Lat. …" nel testo: resta
+  nel testo, non e' un campo).
+- Le locuzioni/proverbi in maiuscolo restano nel testo del senso: non
+  sono estratti come sotto-record.
+- `pos` null su rimandi e su teste senza categoria stampata.
+- Note dell'editor dell'e-book (4) conservate nel testo + flag.
+
+## 6. Licenza / uso
+
+Codice e documenti: progetto privato. Testo: dominio pubblico (Traina,
+†1911); file e' una copia locale dell'e-book LiberLiber. Nessuna
+ridistribuzione organizzata dal progetto.

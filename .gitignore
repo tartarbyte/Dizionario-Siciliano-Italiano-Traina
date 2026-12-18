@@ -1,0 +1,9 @@
+# dato grezzo e derivati: non entrano mai in git (solo codice/docs)
+data/
+logs/
+.venv/
+__pycache__/
+*.pyc
+checks/*.png
+checks/boundary-check.pdf
+checks/boundary-ko10.pdf

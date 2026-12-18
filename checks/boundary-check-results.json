@@ -1,0 +1,666 @@
+{
+ "data": "2026-12-18",
+ "campione": 50,
+ "seed": 7,
+ "esito": "50/50 OK",
+ "soglia": ">=95%",
+ "metodo": "strisce renderizzate dal PDF (make_boundary_check.py), verificate a occhio; 10 casi ri-renderizzati con clip stretto perche' la striscia ampia mostrava anche la voce precedente",
+ "voci": [
+  {
+   "tipo": "casuale",
+   "lemma": "pluralità",
+   "pagina": 3140,
+   "intestazione": "Pluralità. s. f.",
+   "prima_riga": "Pluralità. s. f. Il numero maggiore: pluralità.",
+   "pagine": [
+    3140
+   ],
+   "indice": 1,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "fascïatu",
+   "pagina": 1564,
+   "intestazione": "Fascïatu. s. m.",
+   "prima_riga": "Fascïatu. s. m. Ornamento piano intorno agli edifizî,",
+   "pagine": [
+    1564
+   ],
+   "indice": 2,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "indistrudibbili",
+   "pagina": 2045,
+   "intestazione": "Indistrudibbili. add.",
+   "prima_riga": "Indistrudibbili. add. Che non si può distruggere: indistruttibile. || Che non si sciupa facilmente.",
+   "pagine": [
+    2045
+   ],
+   "indice": 3,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "bittarma",
+   "pagina": 542,
+   "intestazione": "Bittarma.",
+   "prima_riga": "Bittarma. Accorciatura di BINIDITTA L’ARMA che si",
+   "pagine": [
+    542
+   ],
+   "indice": 4,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "quacquarazza",
+   "pagina": 3300,
+   "intestazione": "Quacquarazza. pegg.",
+   "prima_riga": "Quacquarazza. pegg. di QUACQUARA.",
+   "pagine": [
+    3300
+   ],
+   "indice": 5,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "scinàriu",
+   "pagina": 3710,
+   "intestazione": "Scinàriu. V. SCENARIU.",
+   "prima_riga": "Scinàriu. V. SCENARIU.",
+   "pagine": [
+    3710
+   ],
+   "indice": 6,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "sirricedda, sirrittedda",
+   "pagina": 3900,
+   "intestazione": "Sirricedda, Sirrittedda. V. SIRRETTA.",
+   "prima_riga": "Sirricedda, Sirrittedda. V. SIRRETTA.",
+   "pagine": [
+    3900
+   ],
+   "indice": 7,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "egualari",
+   "pagina": 1456,
+   "intestazione": "Egualari. v. a.",
+   "prima_riga": "Egualari. v. a. Far paragone: agguagliare. || T. art.",
+   "pagine": [
+    1456
+   ],
+   "indice": 8,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "nominazzioni",
+   "pagina": 2741,
+   "intestazione": "Nominazzioni. s. f.",
+   "prima_riga": "Nominazzioni. s. f. Il nominare: nominazione.",
+   "pagine": [
+    2741
+   ],
+   "indice": 9,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "pùrviri",
+   "pagina": 4780,
+   "intestazione": "Pùrviri. V. PURVULI.",
+   "prima_riga": "Pùrviri. V. PURVULI.",
+   "pagine": [
+    4780
+   ],
+   "indice": 10,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "dorari",
+   "pagina": 1413,
+   "intestazione": "Dorari. v.",
+   "prima_riga": "Dorari. v. INDORARI.",
+   "pagine": [
+    1413
+   ],
+   "indice": 11,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "mitaddu",
+   "pagina": 2524,
+   "intestazione": "Mitaddu. V. METALLU.",
+   "prima_riga": "Mitaddu. V. METALLU.",
+   "pagine": [
+    2524
+   ],
+   "indice": 12,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "mizzina",
+   "pagina": 2527,
+   "intestazione": "Mizzina. V. MINZINA.",
+   "prima_riga": "Mizzina. V. MINZINA.",
+   "pagine": [
+    2527
+   ],
+   "indice": 13,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "rusignuleddu",
+   "pagina": 3524,
+   "intestazione": "Rusignuleddu. dim.",
+   "prima_riga": "Rusignuleddu. dim. Rusignuoletto.",
+   "pagine": [
+    3524
+   ],
+   "indice": 14,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "svariamentu",
+   "pagina": 4198,
+   "intestazione": "Svariamentu. s. m.",
+   "prima_riga": "Svariamentu. s. m. Lo svariare: svariamento.",
+   "pagine": [
+    4198
+   ],
+   "indice": 15,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "’mperrari",
+   "pagina": 2566,
+   "intestazione": "’Mperrari. V. IMPIRRARI.",
+   "prima_riga": "’Mperrari. V. IMPIRRARI.",
+   "pagine": [
+    2566
+   ],
+   "indice": 16,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "virsura",
+   "pagina": 4551,
+   "intestazione": "Virsura. s. f.",
+   "prima_riga": "Virsura. s. f. Quel volgere che fa l’aratro in ripigliando un nuovo solco; il luogo dove si fa ciò. || Il punto",
+   "pagine": [
+    4551
+   ],
+   "indice": 17,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "’ncancillata",
+   "pagina": 2658,
+   "intestazione": "’Ncancillata. s. f.",
+   "prima_riga": "’Ncancillata. s. f. Chiusura di cancelli: cancellata.",
+   "pagine": [
+    2658
+   ],
+   "indice": 18,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "funnuta",
+   "pagina": 1759,
+   "intestazione": "Funnuta. s. f.",
+   "prima_riga": "Funnuta. s. f. L’atto del fondere e gli oggetti fusi in",
+   "pagine": [
+    1759
+   ],
+   "indice": 19,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "casuale",
+   "lemma": "accapunari",
+   "pagina": 67,
+   "intestazione": "Accapunari. V. CRASTARI.",
+   "prima_riga": "Accapunari. V. CRASTARI.",
+   "pagine": [
+    67
+   ],
+   "indice": 20,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "guardapettu",
+   "pagina": 1918,
+   "intestazione": "Guardapettu. V. BUSTU.",
+   "prima_riga": "Guardapettu. V. BUSTU.",
+   "pagine": [
+    1918
+   ],
+   "indice": 21,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "chiù",
+   "pagina": 831,
+   "intestazione": "Chiù. V. CCHIÙ.",
+   "prima_riga": "Chiù. V. CCHIÙ.",
+   "pagine": [
+    831
+   ],
+   "indice": 22,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "tarasciari",
+   "pagina": 4228,
+   "intestazione": "Tarasciari. V. STRASCINARI.",
+   "prima_riga": "Tarasciari. V. STRASCINARI. || V. PASSARI (AN. M.).",
+   "pagine": [
+    4228
+   ],
+   "indice": 23,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "vadda",
+   "pagina": 4449,
+   "intestazione": "Vadda. V. VALLI.",
+   "prima_riga": "Vadda. V. VALLI.",
+   "pagine": [
+    4449
+   ],
+   "indice": 24,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "siria",
+   "pagina": 3896,
+   "intestazione": "Siria. V. TUFU.",
+   "prima_riga": "Siria. V. TUFU.",
+   "pagine": [
+    3896
+   ],
+   "indice": 25,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "farbu",
+   "pagina": 1551,
+   "intestazione": "Farbu. V. FALBU.",
+   "prima_riga": "Farbu. V. FALBU.",
+   "pagine": [
+    1551
+   ],
+   "indice": 26,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "’nsempiternu",
+   "pagina": 2749,
+   "intestazione": "’Nsempiternu. V. SEMPITERNU",
+   "prima_riga": "’Nsempiternu. V. SEMPITERNU, coll’aggiunzione della",
+   "pagine": [
+    2749
+   ],
+   "indice": 27,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "ìffulu",
+   "pagina": 1945,
+   "intestazione": "Ìffulu. V. JIFFULA.",
+   "prima_riga": "Ìffulu. V. JIFFULA.",
+   "pagine": [
+    1945
+   ],
+   "indice": 28,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "spagnaturi, spagnauceddi",
+   "pagina": 3942,
+   "intestazione": "Spagnaturi, Spagnauceddi. V. SPAGNACEDDI.",
+   "prima_riga": "Spagnaturi, Spagnauceddi. V. SPAGNACEDDI.",
+   "pagine": [
+    3942
+   ],
+   "indice": 29,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "rimando",
+   "lemma": "cannacarisi",
+   "pagina": 658,
+   "intestazione": "Cannacarisi. V. ’NCANNACARISI.",
+   "prima_riga": "Cannacarisi. V. ’NCANNACARISI.",
+   "pagine": [
+    658
+   ],
+   "indice": 30,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "unnata",
+   "pagina": 4428,
+   "intestazione": "Unnata. s. f.",
+   "prima_riga": "Unnata. s. f. Colpo di onda: ondata.",
+   "pagine": [
+    4428
+   ],
+   "indice": 31,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "quasuneddi",
+   "pagina": 3315,
+   "intestazione": "Quasuneddi. dim.",
+   "prima_riga": "Quasuneddi. dim. di QUASUNI.",
+   "pagine": [
+    3315
+   ],
+   "indice": 32,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "sburgiutizzu",
+   "pagina": 3616,
+   "intestazione": "Sburgiutizzu. add.",
+   "prima_riga": "Sburgiutizzu. add. Mezzo stomacato.",
+   "pagine": [
+    3616
+   ],
+   "indice": 33,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "turilluni",
+   "pagina": 4400,
+   "intestazione": "Turilluni. accr.",
+   "prima_riga": "Turilluni. accr. di TURILLA.",
+   "pagine": [
+    4400
+   ],
+   "indice": 34,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "scuppatizzu",
+   "pagina": 3761,
+   "intestazione": "Scuppatizzu add.",
+   "prima_riga": "Scuppatizzu add. freq. di SCUPPATU.",
+   "pagine": [
+    3761
+   ],
+   "indice": 35,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "russazzu",
+   "pagina": 3524,
+   "intestazione": "Russazzu. pegg.",
+   "prima_riga": "Russazzu. pegg. di RUSSU: rossaccio.",
+   "pagine": [
+    3524
+   ],
+   "indice": 36,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "ruinusuni",
+   "pagina": 3516,
+   "intestazione": "Ruinusuni. accr.",
+   "prima_riga": "Ruinusuni. accr. di RUINUSU.",
+   "pagine": [
+    3516
+   ],
+   "indice": 37,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "breve",
+   "lemma": "malumbrazza",
+   "pagina": 2350,
+   "intestazione": "Malumbrazza. pegg.",
+   "prima_riga": "Malumbrazza. pegg. di MALUMBRA.",
+   "pagine": [
+    2350
+   ],
+   "indice": 38,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "senza_categoria",
+   "lemma": "uh",
+   "pagina": 4418,
+   "intestazione": "Uh!",
+   "prima_riga": "Uh! Esclamazione in vari sensi: uh!",
+   "pagine": [
+    4418
+   ],
+   "indice": 39,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "senza_categoria",
+   "lemma": "donchisciotti",
+   "pagina": 1408,
+   "intestazione": "Donchisciotti.",
+   "prima_riga": "Donchisciotti. Si dice a uno smargiasso ridicolo, preso dal protagonista del celebre romanzo di Cervantes:",
+   "pagine": [
+    1408
+   ],
+   "indice": 40,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "senza_categoria",
+   "lemma": "jesi-jesi",
+   "pagina": 2166,
+   "intestazione": "Jesi-jesi.",
+   "prima_riga": "Jesi-jesi. Posto avv. Pian piano, dolcemente: giò giò,",
+   "pagine": [
+    2166
+   ],
+   "indice": 41,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "senza_categoria",
+   "lemma": "ddori",
+   "pagina": 1260,
+   "intestazione": "Ddori.",
+   "prima_riga": "Ddori. Così nel Piazzese l’ADDAURU V.",
+   "pagine": [
+    1260
+   ],
+   "indice": 42,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "senza_categoria",
+   "lemma": "sfinaccioli",
+   "pagina": 4786,
+   "intestazione": "Sfinaccioli.",
+   "prima_riga": "Sfinaccioli. Sorta di erba a fiori bianchi.",
+   "pagine": [
+    4786
+   ],
+   "indice": 43,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "senza_categoria",
+   "lemma": "segranata",
+   "pagina": 3796,
+   "intestazione": "Segranata.",
+   "prima_riga": "Segranata. Nella frase ’NA SEGRANATA, tanto di roba",
+   "pagine": [
+    3796
+   ],
+   "indice": 44,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "multipagina",
+   "lemma": "valiri",
+   "pagina": 4456,
+   "intestazione": "Valiri. v. intr.",
+   "prima_riga": "Valiri. v. intr. Esser di prezzo, costare: valere. || Dicesi pure del costo delle monete: valere. || Essere d’importanza: valere. || Potere, aver forza: valere. || Aver valore,",
+   "pagine": [
+    4456,
+    4457
+   ],
+   "indice": 45,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "multipagina",
+   "lemma": "struzzu",
+   "pagina": 4113,
+   "intestazione": "Struzzu. s. m.",
+   "prima_riga": "Struzzu. s. m. T. zool. Il più grande degli uccelli, abita nell’Arabia, è superiore a tutti gli animali nella velocità del corso: struzzo. Struthio camelus L. || STOMACU DI",
+   "pagine": [
+    4113,
+    4114
+   ],
+   "indice": 46,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "multipagina",
+   "lemma": "strincituri",
+   "pagina": 4101,
+   "intestazione": "Strincituri. s. m.",
+   "prima_riga": "Strincituri. s. m. Strumento che stringe per forza di",
+   "pagine": [
+    4101,
+    4102
+   ],
+   "indice": 47,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "multipagina",
+   "lemma": "lazzu",
+   "pagina": 2229,
+   "intestazione": "Lazzu. (z duro) s. m.",
+   "prima_riga": "Lazzu. (z duro) s. m. Piccola fune, corda per uso di",
+   "pagine": [
+    2229,
+    2230
+   ],
+   "indice": 48,
+   "verifica": "OK",
+   "nota": ""
+  },
+  {
+   "tipo": "multipagina",
+   "lemma": "culazioni",
+   "pagina": 1080,
+   "intestazione": "Culazioni. s. f.",
+   "prima_riga": "Culazioni. s. f. Il parcamente cibarsi fuori del desinare, e della cena: colezione, colazione. || FARI CULAZIONI",
+   "pagine": [
+    1080,
+    1081
+   ],
+   "indice": 49,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  },
+  {
+   "tipo": "multipagina",
+   "lemma": "placardu",
+   "pagina": 3135,
+   "intestazione": "Placardu. s. m.",
+   "prima_riga": "Placardu. s. m. T. lib. Avviso grande stampato, che si",
+   "pagine": [
+    3135,
+    3136
+   ],
+   "indice": 50,
+   "verifica": "OK",
+   "nota": "ri-renderizzato con clip stretto e riverificato"
+  }
+ ]
+}

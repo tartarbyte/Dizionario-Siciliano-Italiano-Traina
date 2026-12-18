@@ -1,0 +1,21 @@
+{
+  "dizionario": "Antonino Traina — Nuovo vocabolario siciliano-italiano",
+  "fonte": "e-book LiberLiber (PDF con text layer, OpenOffice 4.1.7, 2020); copia locale in data/",
+  "note": "PDF unico, 1 colonna, A5 (420x595). Body da p.28 (frontespizio/indice/avvertenza p.1-27). Folio in fondo = numero di pagina PDF. Sillabazione a fine riga con trattino hard ('-\\n'), nessun soft hyphen.",
+  "volumi": [
+    {
+      "volume": 1,
+      "nome": "Nuovo vocabolario siciliano-italiano (A-Z + Supplemento)",
+      "pdf": "data/traina_nuovo_vocabolario_siciliano.pdf",
+      "pagine": 4797,
+      "body_start": 28,
+      "colonne": 1,
+      "offset": 0,
+      "margine_x0": 51,
+      "indent_testa": 65,
+      "header_y0": 0,
+      "footer_y0": 520,
+      "supplemento_da": 4653
+    }
+  ]
+}
